@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Nunito, Press_Start_2P } from "next/font/google";
 import { SparkleCursor } from "@/components/SparkleCursor";
 import { siteDescription } from "@/lib/theaters/registry";
@@ -34,6 +35,11 @@ export default function RootLayout({
         <SparkleCursor />
         <div className="scanlines" aria-hidden="true" />
         {children}
+        <Script
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "76682906a2da4150a75ce68a736cfef3"}'
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
