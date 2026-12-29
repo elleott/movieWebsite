@@ -22,6 +22,25 @@ The home page accepts `?date=YYYY-MM-DD` (one of the next 14 days in
 `America/Los_Angeles`); movie detail pages live at `/movies/<key>?date=...`,
 where `<key>` is the normalized title slug produced by `consolidate.ts`.
 
+## Deployment
+
+Live at https://marquee.ellemott.studio on Cloudflare Workers via
+[vinext](https://vinext.dev/). Workers Builds deploys `main` automatically and
+gives non-production branches Preview URLs.
+
+```bash
+npm run dev:vinext     # Vite dev server (port 3001)
+npm run build:vinext   # build the Worker output
+npm run start:vinext   # local workerd preview (port 4173)
+npm run deploy:vinext  # manual deploy (CI normally does this)
+```
+
+`vite.config.ts` configures `kvDataAdapter()` for the data cache (15-minute
+`fetch` revalidation); `cloudflare.config.ts` declares the Worker name, custom
+domain, and the `VINEXT_KV_CACHE` binding, which `cf` provisions on first
+deploy. The Workers Builds build command is intentionally empty because
+`npm run deploy:vinext` builds the app itself.
+
 ## How the data pipeline works
 
 ```
