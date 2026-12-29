@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+/* The personal site is dark-only; the .dark class on <html> makes every
+   dark: utility deterministic instead of following the OS preference. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg:           #1a0a2e;
+  --surface:      #22103a;
+  --border:       #4a2060;
+  --pink:         #ff69b4;
+  --pink-dim:     #c0478a;
+  --pink-glow:    rgba(255, 105, 180, 0.25);
+  --lavender:     #c9a0ff;
+  --lavender-dim: #9b6fd4;
+  --mint:         #a8ffdc;
+  --text:         #f0d6ff;
+  --muted:        #9b6fd4;
+
+  /* Keep the original utility names working for shared components. */
+  --background:   var(--bg);
+  --foreground:   var(--text);
+}
+
+@theme inline {
+  --color-background:   var(--bg);
+  --color-foreground:   var(--text);
+  --color-surface:      var(--surface);
+  --color-border:       var(--border);
+  --color-pink:         var(--pink);
+  --color-pink-dim:     var(--pink-dim);
+  --color-lavender:     var(--lavender);
+  --color-lavender-dim: var(--lavender-dim);
+  --color-mint:         var(--mint);
+  --color-muted:        var(--muted);
+  --font-sans:          var(--font-nunito);
+  --font-pixel:         var(--font-press-start);
+  --font-mono:          "Courier New", monospace;
+}
+
+body {
+  font-family: var(--font-nunito), system-ui, sans-serif;
+  color: var(--text);
+  line-height: 1.75;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 30% 10%, rgba(201, 160, 255, 0.12) 0%, transparent 55%),
+    radial-gradient(ellipse at 70% 40%, rgba(255, 105, 180, 0.10) 0%, transparent 55%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+a { color: var(--pink); transition: color 0.2s; }
+a:hover { color: var(--lavender); }
+
+::selection { background: var(--pink-dim); color: var(--bg); }
+
+/* Only hide the native cursor where the sparkle replacement is running. */
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body, a, button { cursor: none; }
+}
+
+/* ── Overlays ── */
+#sparkle-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Background texture, not an overlay: opaque posters stay clean. */
+.scanlines {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.06) 3px,
+    rgba(0, 0, 0, 0.06) 4px
+  );
+}
+
+/* Keep page content above the texture but below the sparkle canvas. */
+body > :not(#sparkle-canvas):not(.scanlines) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Pixel typography ── */
+.terminal-h1 {
+  font-family: var(--font-press-start);
+  font-size: clamp(1rem, 3.5vw, 1.6rem);
+  color: var(--lavender);
+  text-shadow: 0 0 18px rgba(201, 160, 255, 0.5);
+  letter-spacing: 2px;
+  line-height: 1.8;
+}
+
+.terminal-h1-sm { font-size: clamp(0.8rem, 2vw, 1.2rem); }
+
+.tagline-text {
+  color: var(--pink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.pixel-heading {
+  font-family: var(--font-press-start);
+  font-size: 1.1rem;
+  color: var(--pink);
+  letter-spacing: 2px;
+  text-shadow: 0 0 14px var(--pink-glow);
+}
+
+.pixel-label {
+  font-family: var(--font-press-start);
+  font-size: 0.55rem;
+  letter-spacing: 2px;
+  line-height: 1.8;
+}
+
+/* ── Cards & pills ── */
+.glow-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(26, 10, 46, 0.8);
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.glow-card:hover {
+  border-color: var(--pink-dim);
+  box-shadow: 0 0 28px var(--pink-glow);
+  transform: translateY(-3px);
+}
+
+.card-header {
+  background: linear-gradient(135deg, #3a1050, #2a0840);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 18px;
+  font-family: var(--font-press-start);
+  font-size: 0.6rem;
+  color: var(--lavender);
+  letter-spacing: 2px;
+  line-height: 1.9;
+}
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-press-start);
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+  line-height: 1.8;
+  color: var(--bg);
+  background: linear-gradient(135deg, var(--pink), var(--lavender));
+  border: none;
+  padding: 12px 22px;
+  border-radius: 999px;
+  box-shadow: 0 0 20px var(--pink-glow);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 0 32px var(--pink-glow);
+  color: var(--bg);
+}
+
+.pill {
+  border: 1px solid var(--pink-dim);
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.pill:hover {
+  background: var(--pink);
+  color: var(--bg);
+  box-shadow: 0 0 12px var(--pink-glow);
+}
+
+.date-pill {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+/* No glow here: overflow-x:auto would clip it at the bar's edges.
+   The gradient/border/lift cues carry the state instead. */
+.date-pill:hover {
+  border-color: var(--pink);
+  color: var(--pink);
+  transform: translateY(-2px);
+}
+
+.date-pill-active,
+.date-pill-active:hover {
+  background: linear-gradient(135deg, var(--pink), var(--lavender));
+  border-color: transparent;
+  color: var(--bg);
+}
+
+/* Horizontal date bar: slim scrollbar that stays out of the way. */
+.date-tabs {
+  scrollbar-width: thin;
+  scrollbar-color: var(--pink-dim) transparent;
+  scroll-snap-type: x proximity;
+}
+
+.date-tabs > a { scroll-snap-align: center; }
+
+.date-tabs::-webkit-scrollbar { height: 6px; }
+.date-tabs::-webkit-scrollbar-thumb {
+  background: var(--pink-dim);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-card, .pill, .btn, .date-pill { transition: none; }
+  .date-pill:hover, .btn:hover, .glow-card:hover { transform: none; }
+}
