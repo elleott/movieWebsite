@@ -1,14 +1,7 @@
 import { bindings, defineConfig, defineWorker } from "cf/config";
-import { createWorkersResponseStoreSelfContainedConfig } from "@vinext/cloudflare/cache/config";
-
-const cache = await createWorkersResponseStoreSelfContainedConfig({
-  worker: "local-marquee",
-  bucket: "local-marquee-response-store-cache-bodies",
-});
 
 export default defineConfig({
   worker: defineWorker({
-    ...cache,
     name: "local-marquee",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-29",
@@ -19,8 +12,8 @@ export default defineConfig({
       runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*"],
     },
     env: {
-      ...cache.env,
       ASSETS: bindings.assets(),
+      VINEXT_KV_CACHE: bindings.kv(),
     },
   }),
 });
