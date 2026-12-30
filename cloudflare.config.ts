@@ -6,6 +6,9 @@ export default defineConfig({
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-29",
     domains: ["marquee.ellemott.studio"],
+    // Opt in to workers.dev Preview URLs (off by default since 2025). The
+    // production workers.dev route stays disabled; only previews get a URL.
+    previewUrls: true,
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",
