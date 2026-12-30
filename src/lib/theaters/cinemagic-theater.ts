@@ -2,7 +2,7 @@ import { utcIsoToLocalWallClock } from "./dates";
 import type { Movie, MovieShowtimes, Showtime, Theater, TheaterAdapter } from "./types";
 
 /**
- * The Cinemagic (Portland, OR) sells tickets through "Indy" - a multi-tenant
+ * Cinemagic (Portland, OR) sells tickets through "Indy" - a multi-tenant
  * cinema POS/booking platform with a GraphQL API at the ticketing subdomain.
  * The public-facing schedule page calls this same endpoint anonymously; it
  * just requires a few identifying headers for the specific theater ("site")
@@ -16,7 +16,7 @@ const REVALIDATE_SECONDS = 15 * 60;
 
 export const cinemagicTheater: Theater = {
   id: "cinemagic-theater",
-  name: "The Cinemagic",
+  name: "Cinemagic",
   address: "2021 SE Hawthorne Blvd, Portland, OR 97214",
   url: "https://www.thecinemagictheater.com",
   timeZone: "America/Los_Angeles",
@@ -111,7 +111,7 @@ async function getShowtimesForDate(date: string): Promise<MovieShowtimes[]> {
   });
 
   if (!res.ok) {
-    throw new Error(`The Cinemagic request failed (${res.status})`);
+    throw new Error(`Cinemagic request failed (${res.status})`);
   }
 
   const json = (await res.json()) as {
@@ -120,7 +120,7 @@ async function getShowtimesForDate(date: string): Promise<MovieShowtimes[]> {
   };
 
   if (json.errors?.length) {
-    throw new Error(`The Cinemagic GraphQL error: ${json.errors[0].message}`);
+    throw new Error(`Cinemagic GraphQL error: ${json.errors[0].message}`);
   }
 
   const rawShowings = json.data?.showingsForDate?.data ?? [];

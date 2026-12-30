@@ -13,7 +13,7 @@ function showingBadges(showtimes: Showtime[]): string[] {
 }
 
 function showtimeDetails(showtime: Showtime): string {
-  return formatTags([showtime.screen, ...showtime.tags]).join(" · ");
+  return formatTags([showtime.screen, ...showtime.tags]).join(", ");
 }
 
 /**
@@ -40,7 +40,7 @@ export function Showings({
               title={theater.address ?? undefined}
               className="pixel-label block text-[0.5rem] text-pink hover:text-lavender"
             >
-              ✦ {theater.name}
+              {theater.name}
             </a>
             {theater.address && (
               <p className="mt-0.5 text-xs text-muted/80">

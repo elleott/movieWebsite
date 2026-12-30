@@ -4,7 +4,6 @@ import { cinemagicTheaterAdapter } from "./cinemagic-theater";
 import { tomorrowTheaterAdapter } from "./tomorrow-theater";
 import type { TheaterAdapter, TheaterSchedule } from "./types";
 
-/** Add new theater adapters here as more scrapers are built. */
 export const theaterAdapters: TheaterAdapter[] = [
   academyTheaterAdapter,
   cinemagicTheaterAdapter,
@@ -12,7 +11,7 @@ export const theaterAdapters: TheaterAdapter[] = [
   tomorrowTheaterAdapter,
 ];
 
-/** Human-readable "A, B, C, and D" list of the theaters we scrape. */
+/** Human-readable "A, B, C, and D" list of theater names. */
 export function theaterList(): string {
   const names = theaterAdapters.map((adapter) => adapter.theater.name);
   if (names.length <= 1) return names[0] ?? "";
@@ -20,7 +19,6 @@ export function theaterList(): string {
   return `${names.slice(0, -1).join(", ")}, and ${names[names.length - 1]}`;
 }
 
-/** Shared tagline / meta description, kept in sync with the registry. */
 export const siteDescription = `Showtimes for ${theaterList()}.`;
 
 /**

@@ -32,7 +32,7 @@ export async function generateMetadata({
   const { key } = await params;
   const title = titleFromKey(key);
   return {
-    title: `✦ ${title} ✦ | Local Marquee`,
+    title: `${title} | Local Marquee`,
     description: `Showtimes and details for ${title} at local theaters.`,
   };
 }
@@ -64,7 +64,7 @@ export default async function MoviePage({
         href={`/?date=${selectedDate}`}
         className="pixel-label w-fit text-[0.5rem] text-pink hover:text-lavender"
       >
-        ← all showtimes
+        all showtimes
       </Link>
 
       <DateTabs
@@ -81,7 +81,7 @@ export default async function MoviePage({
         >
           {failedTheaters.map((s) => (
             <p key={s.theater.id}>
-              ✧ {s.theater.name}: {s.error}
+              {s.theater.name}: {s.error}
             </p>
           ))}
         </div>
@@ -89,19 +89,19 @@ export default async function MoviePage({
 
       {!item ? (
         <div className="glow-card flex flex-col items-center gap-3 p-10 text-center">
-          <h1 className="pixel-heading">✧ not playing ✧</h1>
+          <h1 className="pixel-heading">not playing</h1>
           <p className="text-sm text-muted">
             No showtimes for {titleFromKey(key)} on {dateLabel}. Pick another
-            date above or browse all movies ♡
+            date above or browse all movies
           </p>
         </div>
       ) : (
         <article className="flex flex-col gap-6">
           <div className="glow-card overflow-hidden">
-            <div className="card-header">✦ {item.movie.title}</div>
+            <div className="card-header">{item.movie.title}</div>
             <div className="flex flex-col gap-5 p-5 sm:flex-row sm:p-6">
               <div className="relative h-64 w-44 shrink-0 overflow-hidden rounded-xl border border-border bg-surface">
-                {item.movie.posterUrl ? (
+                {item.movie.posterUrl && (
                   <Image
                     src={item.movie.posterUrl}
                     alt={`${item.movie.title} poster`}
@@ -110,10 +110,6 @@ export default async function MoviePage({
                     sizes="176px"
                     className="object-cover"
                   />
-                ) : (
-                  <span className="flex h-full items-center justify-center text-4xl text-lavender-dim">
-                    ✧
-                  </span>
                 )}
               </div>
 
@@ -166,7 +162,7 @@ export default async function MoviePage({
                     rel="noreferrer"
                     className="btn mt-1 w-fit text-[0.5rem]"
                   >
-                    watch trailer ✦
+                    watch trailer
                   </a>
                 )}
               </div>
@@ -174,7 +170,7 @@ export default async function MoviePage({
           </div>
 
           <section className="glow-card overflow-hidden">
-            <h2 className="card-header">★ showtimes · {dateLabel}</h2>
+            <h2 className="card-header">showtimes, {dateLabel}</h2>
             <div className="p-5 sm:p-6">
               <Showings showings={item.showings} movieTitle={item.movie.title} />
             </div>

@@ -5,8 +5,7 @@ each theater's own site (or the public API its front-end uses), normalizes
 everything into one shared data model, and groups the same movie playing at
 several theaters into a single card.
 
-Currently covers Academy Theater, The Cinemagic, Cinema 21, and Tomorrow
-Theater.
+Currently covers Academy Theater, Cinemagic, Cinema 21, and Tomorrow Theater.
 
 ## Running it
 
@@ -45,11 +44,11 @@ deploy. The Workers Builds build command is intentionally empty because
 
 ```
 src/lib/theaters/<name>-theater.ts   adapters (one per upstream source)
-        ↓  MovieShowtimes[] (types.ts)
+        ->  MovieShowtimes[] (types.ts)
 src/lib/theaters/registry.ts         fetch all in parallel + per-theater errors
-        ↓  TheaterSchedule[]
+        ->  TheaterSchedule[]
 src/lib/theaters/consolidate.ts      merge by title across theaters
-        ↓  ConsolidatedMovie[]
+        ->  ConsolidatedMovie[]
 src/app/page.tsx, src/app/movies/[key]/page.tsx
 ```
 
@@ -72,7 +71,7 @@ src/app/page.tsx, src/app/movies/[key]/page.tsx
    an adapter with `getShowtimesForDate(date)`.
 2. Register it in `theaterAdapters` in `registry.ts`.
 3. If it serves posters from a new host, add that host to
-   `images.remotePatterns` in `next.config.ts` — `next/image` rejects
+   `images.remotePatterns` in `next.config.ts` - `next/image` rejects
    unlisted hosts at runtime.
 4. Add a fixture-based test in `tests/adapters.test.ts`.
 
@@ -95,8 +94,8 @@ deciding how to label dates across zones first.
   always `string[]`.
 - Adapters keep raw source tags, but the UI renders them through
   `src/lib/theaters/tags.ts`: known codes get friendly labels
-  (`Format.Projection.Digital` → "Digital", `Internal.Data.AlmostSoldOut` →
-  "Almost sold out", `OPEN CAPS` → "Open captions"), unknown dotted codes fall
+  (`Format.Projection.Digital` -> "Digital", `Internal.Data.AlmostSoldOut` ->
+  "Almost sold out", `OPEN CAPS` -> "Open captions"), unknown dotted codes fall
   back to their last segment with camelCase split, and unrecognized
   `Internal.*` bookkeeping is hidden. Low-availability badges are highlighted
   in amber.
@@ -106,9 +105,8 @@ deciding how to label dates across zones first.
 Matches the `personalWebsite` project: deep-purple palette (`#1a0a2e` bg,
 `#ff69b4` pink, `#c9a0ff` lavender, `#a8ffdc` mint), `Press Start 2P` pixel
 headings and `Nunito` body (loaded via `next/font/google` in `layout.tsx`),
-gradient card headers, glow-on-hover cards/pills, subtle scanlines, and a
-sparkle cursor trail (`src/components/SparkleCursor.tsx`). The home header is
-just the page title + description (no terminal-window hero).
+gradient card headers, glow-on-hover cards/pills, and subtle scanlines. The home
+header is just the page title + description (no terminal-window hero).
 
 `globals.css` holds the palette and the reusable CSS primitives (`.glow-card`,
 `.pill`, `.btn`, `.terminal-h1`, `.pixel-heading`, `.pixel-label`,
@@ -118,8 +116,6 @@ makes the site dark-only and keeps `dark:` utilities deterministic. Scanlines
 are a background texture (below page content) so opaque movie posters stay
 clean; the date bar has vertical padding so the tab hover lift isn't clipped,
 and date pills use no glow (a scroll container would clip it at the edges).
-Sparkles and the hidden native cursor are disabled for reduced motion / touch
-pointers.
 
 ## Security / dependency audit
 

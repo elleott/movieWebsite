@@ -41,7 +41,7 @@ export default async function Home({
     <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 px-4 py-8 sm:px-6">
       <header className="flex flex-col gap-2">
         <h1 className="terminal-h1">Local Marquee</h1>
-        <p className="tagline-text">Showtimes for {theaterList()} ✦</p>
+        <p className="tagline-text">Showtimes for {theaterList()}</p>
       </header>
 
       <DateTabs
@@ -57,19 +57,19 @@ export default async function Home({
         >
           {failedTheaters.map((s) => (
             <p key={s.theater.id}>
-              ✧ {s.theater.name}: {s.error}
+              {s.theater.name}: {s.error}
             </p>
           ))}
         </div>
       )}
 
       <section className="flex flex-col gap-4">
-        <h2 className="pixel-heading">★ now playing</h2>
+        <h2 className="pixel-heading">now playing</h2>
         {movies.length === 0 ? (
           <p className="glow-card px-6 py-12 text-center text-muted">
             {failedTheaters.length === theaterAdapters.length
-              ? "✧ all theater sources are temporarily unavailable. please try again shortly ♡"
-              : "✧ no showtimes found for this date ♡"}
+              ? "all theater sources are temporarily unavailable. please try again shortly"
+              : "no showtimes found for this date"}
           </p>
         ) : (
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
@@ -87,12 +87,12 @@ export default async function Home({
 
       <footer className="mt-auto flex flex-col gap-2 border-t border-border pt-8 text-center text-xs text-muted">
         <p className="pixel-label text-muted">
-          ✦ data sourced directly from each theater&apos;s website ✦
+          data sourced directly from each theater&apos;s website
         </p>
         <p>
           {theaterAdapters.map((a, i) => (
             <span key={a.theater.id}>
-              {i > 0 && " · "}
+              {i > 0 && ", "}
               <a
                 href={a.theater.url}
                 target="_blank"
@@ -104,7 +104,7 @@ export default async function Home({
             </span>
           ))}
         </p>
-        {updatedAt && <p>updated {updatedAt} ({defaultTimeZone}) ♡</p>}
+        {updatedAt && <p>updated {updatedAt} ({defaultTimeZone})</p>}
       </footer>
     </div>
   );

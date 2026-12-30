@@ -119,7 +119,7 @@ export function consolidateByMovie(
     const years = new Set(
       entries.flatMap((entry) => (entry.year ? [entry.year] : []))
     );
-    // A theater that omits the year adopts the only year we know about.
+    // Only inherit a year when all entries that have one agree.
     const singleYear = years.size === 1 ? Array.from(years)[0] : null;
     const byKey = new Map<string, ConsolidatedMovie>();
 

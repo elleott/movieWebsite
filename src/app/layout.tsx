@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Nunito, Press_Start_2P } from "next/font/google";
-import { SparkleCursor } from "@/components/SparkleCursor";
 import { siteDescription } from "@/lib/theaters/registry";
 import "./globals.css";
 
@@ -32,7 +31,6 @@ export default function RootLayout({
       className={`dark ${nunito.variable} ${pressStart.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <SparkleCursor />
         <div className="scanlines" aria-hidden="true" />
         {children}
         <Script

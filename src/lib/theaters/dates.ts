@@ -25,7 +25,6 @@ export function addDays(dateStr: string, days: number): string {
   return date.toISOString().slice(0, 10);
 }
 
-/** Builds a list of `count` consecutive dates starting at `startDate`. */
 export function dateRange(startDate: string, count: number): string[] {
   return Array.from({ length: count }, (_, i) => addDays(startDate, i));
 }
@@ -49,7 +48,7 @@ export function formatDateLabel(dateStr: string, timeZone: string): string {
 /** Formats a theater-local wall-clock timestamp ("2026-07-25T19:15:00") as "7:15 PM". */
 export function formatShowtime(startsAt: string): string {
   const timePart = startsAt?.split("T")[1];
-  if (!timePart) return "—";
+  if (!timePart) return "-";
   const [hourStr, minuteStr] = timePart.split(":");
   const hour = Number(hourStr);
   const minute = Number(minuteStr);
@@ -61,7 +60,7 @@ export function formatShowtime(startsAt: string): string {
     minute < 0 ||
     minute > 59
   ) {
-    return "—";
+    return "-";
   }
   const period = hour >= 12 ? "PM" : "AM";
   const hour12 = hour % 12 === 0 ? 12 : hour % 12;
@@ -70,7 +69,7 @@ export function formatShowtime(startsAt: string): string {
 
 /**
  * Two-line label for a date tab: a primary day label and a compact
- * month/day line ("Jul 25"). Used for both the home and detail date bars.
+ * month/day line ("Jul 25").
  */
 export function formatDateParts(
   dateStr: string,

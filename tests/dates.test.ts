@@ -67,9 +67,9 @@ describe("display formatting", () => {
   });
 
   it("degrades gracefully on malformed timestamps", () => {
-    expect(formatShowtime("")).toBe("—");
-    expect(formatShowtime("2026-07-25")).toBe("—");
-    expect(formatShowtime("2026-07-25T99:99:00")).toBe("—");
+    expect(formatShowtime("")).toBe("-");
+    expect(formatShowtime("2026-07-25")).toBe("-");
+    expect(formatShowtime("2026-07-25T99:99:00")).toBe("-");
   });
 
   it("formats runtime", () => {

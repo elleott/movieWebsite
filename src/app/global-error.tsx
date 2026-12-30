@@ -19,10 +19,10 @@ export default function GlobalError({
         }}
       >
         <h1 style={{ color: "#ff69b4", letterSpacing: 2 }}>
-          ✧ something broke ✧
+          something broke
         </h1>
         <p style={{ color: "#9b6fd4" }}>
-          Local Marquee couldn&apos;t load. Please try again ♡
+          Local Marquee couldn&apos;t load. Please try again
         </p>
         {error.digest && (
           <p style={{ color: "#9b6fd4", fontSize: "0.8rem" }}>
@@ -41,7 +41,7 @@ export default function GlobalError({
             fontWeight: 800,
           }}
         >
-          try again ✦
+          try again
         </button>
       </body>
     </html>

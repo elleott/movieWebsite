@@ -57,7 +57,7 @@ function parseTime12h(time: string): { hour: number; minute: number } | null {
 /**
  * Filmbot's `data-date` timestamps land at 3am Pacific on the calendar day
  * the showing belongs to (the same "movie day" cutoff convention other
- * cinema platforms use). We only need the calendar date portion from it.
+ * cinema platforms use).
  */
 function calendarDateFromUnixSeconds(unixSeconds: number, timeZone: string): string {
   const date = new Date(unixSeconds * 1000);

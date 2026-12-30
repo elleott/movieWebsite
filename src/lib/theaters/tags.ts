@@ -62,7 +62,6 @@ export function formatTag(value: unknown): string | null {
   const key = raw.toLowerCase();
   const known = KNOWN_LABELS[key];
   if (known) return known;
-  // Internal.* codes are bookkeeping, not something a moviegoer cares about.
   if (key.startsWith("internal.")) return null;
 
   const segments = raw.split(".").filter(Boolean);

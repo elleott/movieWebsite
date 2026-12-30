@@ -28,7 +28,6 @@ type RawSessionTime = {
   date: string; // "2026-07-25", already local to the theater
   time: string; // "9:30pm", already local to the theater
   bookingLink: string | null;
-  /** Sometimes strings, sometimes objects like { shortName, description }. */
   attributes: RawAttribute[];
   isSoldOut: boolean;
 };
